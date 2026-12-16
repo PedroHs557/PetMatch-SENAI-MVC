@@ -1,0 +1,83 @@
+@model Pet
+
+<div asp-validation-summary="ModelOnly" class="erro-resumo"></div>
+
+<div class="formulario-grade">
+
+    <div class="campo">
+        <label asp-for="Nome"></label>
+        <input asp-for="Nome" placeholder="Ex.: Mel" autocomplete="off">
+        <span asp-validation-for="Nome"></span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="Raca"></label>
+        <input asp-for="Raca" placeholder="Ex.: Golden Retriever (opcional)" autocomplete="off">
+        <span asp-validation-for="Raca"></span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="Especie"></label>
+        <select asp-for="Especie" asp-items="Html.GetEnumSelectList<EspecieAnimal>()">
+            <option value="">Selecione...</option>
+        </select>
+        <span asp-validation-for="Especie"></span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="Sexo"></label>
+        <select asp-for="Sexo" asp-items="Html.GetEnumSelectList<SexoAnimal>()">
+            <option value="">Selecione...</option>
+        </select>
+        <span asp-validation-for="Sexo"></span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="Porte"></label>
+        <select asp-for="Porte" asp-items="Html.GetEnumSelectList<PorteAnimal>()">
+            <option value="">Selecione...</option>
+        </select>
+        <span asp-validation-for="Porte"></span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="IdadeEmMeses"></label>
+        <input asp-for="IdadeEmMeses" min="0" max="360" placeholder="Ex.: 18">
+        <span asp-validation-for="IdadeEmMeses"></span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="NomeOng"></label>
+        <input asp-for="NomeOng" placeholder="Ex.: ONG Patas Amigas" autocomplete="off">
+        <span asp-validation-for="NomeOng"></span>
+    </div>
+
+    <div class="campo">
+        <label asp-for="Status"></label>
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<StatusAdocao>()"></select>
+        <span asp-validation-for="Status"></span>
+    </div>
+
+    <div class="campo campo-largo">
+        <label asp-for="FotoUrl"></label>
+        <input asp-for="FotoUrl" placeholder="Ex.: https://site.com/foto.jpg ou /img/pet-1.png (opcional)" autocomplete="off">
+        <span asp-validation-for="FotoUrl"></span>
+    </div>
+
+    <div class="campo campo-largo">
+        <label asp-for="Descricao"></label>
+        <textarea asp-for="Descricao" rows="5" placeholder="Conte um pouco sobre a personalidade e os cuidados do pet"></textarea>
+        <span asp-validation-for="Descricao"></span>
+    </div>
+
+    <div class="campo campo-checkbox">
+        <input asp-for="Castrado">
+        <label asp-for="Castrado"></label>
+    </div>
+
+    <div class="campo campo-checkbox">
+        <input asp-for="Vacinado">
+        <label asp-for="Vacinado"></label>
+    </div>
+
+</div>

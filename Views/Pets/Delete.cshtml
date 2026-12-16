@@ -1,0 +1,38 @@
+@model Pet
+
+@{
+    ViewData["Title"] = $"PetMatch - Excluir {Model.Nome}";
+    var foto = string.IsNullOrWhiteSpace(Model.FotoUrl) ? Url.Content("~/img/icone-petmatch.png") : Model.FotoUrl;
+}
+
+<section class="pagina">
+    <h1 class="pagina-titulo">Excluir pet</h1>
+    <p class="pagina-subtitulo">Tem certeza de que deseja excluir este pet? Essa ação não pode ser desfeita.</p>
+
+    <div class="detalhes">
+        <img class="detalhes-foto" src="@foto" alt="Foto de @Model.Nome">
+
+        <div class="detalhes-info">
+            <span class="status status-@(Model.Status.ToString().ToLower())">@Model.Status.GetNomeExibicao()</span>
+
+            <h2 class="pagina-titulo">@Model.Nome</h2>
+            <p class="pagina-subtitulo">@(Model.Raca ?? "Sem raça definida")</p>
+
+            <dl class="lista-dados">
+                <dt>@Html.DisplayNameFor(m => m.Especie)</dt>
+                <dd>@(Model.Especie?.GetNomeExibicao())</dd>
+
+                <dt>Idade</dt>
+                <dd>@Model.IdadeFormatada</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.NomeOng)</dt>
+                <dd>@Model.NomeOng</dd>
+            </dl>
+
+            <form asp-action="Delete" asp-route-id="@Model.Id" class="formulario-botoes">
+                <button type="submit" class="btn btn-perigo">Sim, excluir</button>
+                <a asp-action="Index" class="btn btn-secundario">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</section>

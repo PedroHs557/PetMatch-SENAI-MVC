@@ -1,0 +1,89 @@
+@model List<Pet>
+
+@{
+    ViewData["Title"] = "PetMatch - Pets para adoção";
+    var busca = ViewData["Busca"] as string;
+    var especieSelecionada = ViewData["Especie"] as EspecieAnimal?;
+    var temFiltro = !string.IsNullOrWhiteSpace(busca) || especieSelecionada.HasValue;
+}
+
+<section class="pagina">
+
+    <div class="barra-superior">
+        <div>
+            <h1 class="pagina-titulo">Pets para adoção</h1>
+            <p class="pagina-subtitulo">
+                @(Model.Count == 1 ? "1 pet encontrado" : $"{Model.Count} pets encontrados")
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn">+ Cadastrar pet</a>
+    </div>
+
+    @if (TempData["Mensagem"] is string mensagem)
+    {
+        <div class="alerta-sucesso" role="status">@mensagem</div>
+    }
+
+    <form asp-action="Index" method="get" class="filtros">
+        <input type="search" name="busca" value="@busca" placeholder="Buscar por nome, raça ou ONG..." aria-label="Buscar pets">
+
+        <select name="especie" aria-label="Filtrar por espécie">
+            <option value="">Todas as espécies</option>
+            @foreach (var item in Html.GetEnumSelectList<EspecieAnimal>())
+            {
+                <option value="@item.Value" selected="@(item.Value == especieSelecionada?.ToString("D"))">@item.Text</option>
+            }
+        </select>
+
+        <button type="submit" class="btn btn-pequeno">Filtrar</button>
+
+        @if (temFiltro)
+        {
+            <a asp-action="Index" class="btn btn-secundario btn-pequeno">Limpar</a>
+        }
+    </form>
+
+    @if (Model.Count == 0)
+    {
+        <div class="sem-resultados">
+            <p>Nenhum pet encontrado por aqui ainda.</p>
+        </div>
+    }
+    else
+    {
+        <div class="grade-pets">
+            @foreach (var pet in Model)
+            {
+                var foto = string.IsNullOrWhiteSpace(pet.FotoUrl) ? Url.Content("~/img/icone-petmatch.png") : pet.FotoUrl;
+
+                <article class="card-pet">
+                    <img src="@foto" alt="Foto de @pet.Nome">
+
+                    <div class="card-pet-corpo">
+                        <span class="status status-@(pet.Status.ToString().ToLower())">@pet.Status.GetNomeExibicao()</span>
+
+                        <h2>@pet.Nome</h2>
+                        <p class="card-pet-info">@(pet.Raca ?? "Sem raça definida")</p>
+
+                        <div class="etiquetas">
+                            <span class="etiqueta">@(pet.Especie?.GetNomeExibicao())</span>
+                            <span class="etiqueta">@(pet.Sexo?.GetNomeExibicao())</span>
+                            <span class="etiqueta">@(pet.Porte?.GetNomeExibicao())</span>
+                            <span class="etiqueta">@pet.IdadeFormatada</span>
+                        </div>
+
+                        <p class="card-pet-info">@pet.NomeOng</p>
+
+                        <div class="card-pet-acoes">
+                            <a asp-action="Details" asp-route-id="@pet.Id" class="btn btn-pequeno">Detalhes</a>
+                            <a asp-action="Edit" asp-route-id="@pet.Id" class="btn btn-secundario btn-pequeno">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@pet.Id" class="btn btn-perigo btn-pequeno">Excluir</a>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+
+</section>

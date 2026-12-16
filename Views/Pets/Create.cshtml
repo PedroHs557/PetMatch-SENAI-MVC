@@ -1,0 +1,23 @@
+@model Pet
+
+@{
+    ViewData["Title"] = "PetMatch - Cadastrar pet";
+}
+
+<section class="pagina">
+    <h1 class="pagina-titulo">Cadastrar novo pet</h1>
+    <p class="pagina-subtitulo">Preencha os dados do animal que está esperando por uma família.</p>
+
+    <form asp-action="Create" class="formulario" novalidate>
+        <partial name="_CamposPet" />
+
+        <div class="formulario-botoes">
+            <button type="submit" class="btn">Cadastrar</button>
+            <a asp-action="Index" class="btn btn-secundario">Cancelar</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

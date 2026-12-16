@@ -1,0 +1,23 @@
+@model Pet
+
+@{
+    ViewData["Title"] = $"PetMatch - Editar {Model.Nome}";
+}
+
+<section class="pagina">
+    <h1 class="pagina-titulo">Editar pet</h1>
+    <p class="pagina-subtitulo">Atualize os dados e salve para publicar as mudanças.</p>
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" class="formulario" novalidate>
+        <partial name="_CamposPet" />
+
+        <div class="formulario-botoes">
+            <button type="submit" class="btn">Salvar alterações</button>
+            <a asp-action="Index" class="btn btn-secundario">Cancelar</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

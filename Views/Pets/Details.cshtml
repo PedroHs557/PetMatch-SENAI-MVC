@@ -1,0 +1,53 @@
+@model Pet
+
+@{
+    ViewData["Title"] = $"PetMatch - {Model.Nome}";
+    var foto = string.IsNullOrWhiteSpace(Model.FotoUrl) ? Url.Content("~/img/icone-petmatch.png") : Model.FotoUrl;
+}
+
+<section class="pagina">
+    <div class="detalhes">
+        <img class="detalhes-foto" src="@foto" alt="Foto de @Model.Nome">
+
+        <div class="detalhes-info">
+            <span class="status status-@(Model.Status.ToString().ToLower())">@Model.Status.GetNomeExibicao()</span>
+
+            <h1 class="pagina-titulo">@Model.Nome</h1>
+            <p class="pagina-subtitulo">@(Model.Raca ?? "Sem raça definida")</p>
+
+            <p>@Model.Descricao</p>
+
+            <dl class="lista-dados">
+                <dt>@Html.DisplayNameFor(m => m.Especie)</dt>
+                <dd>@(Model.Especie?.GetNomeExibicao())</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.Sexo)</dt>
+                <dd>@(Model.Sexo?.GetNomeExibicao())</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.Porte)</dt>
+                <dd>@(Model.Porte?.GetNomeExibicao())</dd>
+
+                <dt>Idade</dt>
+                <dd>@Model.IdadeFormatada</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.Castrado)</dt>
+                <dd>@(Model.Castrado ? "Sim" : "Não")</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.Vacinado)</dt>
+                <dd>@(Model.Vacinado ? "Sim" : "Não")</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.NomeOng)</dt>
+                <dd>@Model.NomeOng</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.DataCadastro)</dt>
+                <dd>@Model.DataCadastro.ToString("dd/MM/yyyy")</dd>
+            </dl>
+
+            <div class="formulario-botoes">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn">Editar</a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-perigo">Excluir</a>
+                <a asp-action="Index" class="btn btn-secundario">Voltar para a lista</a>
+            </div>
+        </div>
+    </div>
+</section>

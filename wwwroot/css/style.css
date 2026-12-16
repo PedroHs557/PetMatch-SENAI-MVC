@@ -1,0 +1,408 @@
+/* CABEÇALHO */
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 120px;
+
+    background-color: var(--cinza-claro);
+    border-bottom: 3px solid var(--verde);
+}
+
+.logo-cabecalho {
+    height: 60px;
+}
+
+.busca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 300px;
+    padding: 5px 20px;
+
+    background-color: var(--branco);
+    border: 2px solid var(--verde);
+    border-radius: 30px;
+}
+
+.busca img {
+    width: 25px;
+}
+
+.busca input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    /* o input não herda a fonte do body sozinho, por isso o inherit */
+    font-family: inherit;
+    font-size: 1em;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+/* Banner principal */
+
+.banner-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+
+    padding: 60px 0 70px;
+
+    /* a imagem das patinhas fica de fundo, atrás do texto e do carrossel */
+    background-image: url(../img/patinhas.png);
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.texto-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    padding: 0 120px;
+
+    text-align: center;
+}
+
+.texto-banner h1 {
+    font-size: 2.8em;
+    line-height: 1.2;
+    color: var(--azul);
+}
+
+.texto-banner h1 span {
+    color: var(--laranja);
+}
+
+.texto-banner p {
+    font-size: 1.4em;
+    width: 60%;
+}
+
+/* Botão */
+
+.botao {
+    width: 40%;
+    padding: 15px 50px;
+
+    border-radius: 15px;
+
+    background-color: var(--verde);
+    color: var(--branco);
+
+    font-size: 1.4em;
+    font-weight: 500;
+    text-align: center;
+}
+
+.botao:hover {
+    background-color: var(--verde-escuro);
+}
+
+/* Carrossel */
+
+.carrossel {
+    width: 100%;
+
+    /* esconde as fotos que estão fora da tela */
+    overflow: hidden;
+}
+
+.carrossel-pista {
+    display: flex;
+
+    /* a pista fica com a largura de TODAS as fotos juntas, sem encolher para caber na tela */
+    width: max-content;
+
+    /* nome da animação -> duração -> velocidade constante -> repete para sempre */
+    /* número menor = mais rápido, número maior = mais devagar */
+    animation: mover-carrossel 40s linear infinite;
+}
+
+.carrossel-pista img {
+    width: 190px;
+    height: 250px;
+
+    /* corta a foto para preencher o card sem esticar ou deformar */
+    object-fit: cover;
+
+    /* margin em vez de gap, assim as duas metades ficam com o mesmo tamanho exato */
+    margin-right: 20px;
+
+    border: 1px solid var(--preto);
+    border-radius: 15px;
+}
+
+/* @keyframes descreve o movimento: sai da posição inicial (from) e vai até a final (to) */
+@keyframes mover-carrossel {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        /* -50% é metade da largura da pista, ou seja, exatamente o primeiro grupo de fotos.
+           Quando termina, a cópia está no lugar do original e a animação recomeça sem pulo. */
+        transform: translateX(-50%);
+    }
+}
+
+/* Seção Sobre */
+
+.sobre {
+    padding: 30px 120px 80px;
+}
+
+.sobre-caixa {
+    padding: 40px 100px 50px;
+
+    background-color: var(--cinza);
+    border: 1px solid var(--verde);
+    border-radius: 30px;
+
+    text-align: center;
+}
+
+.sobre-caixa h2 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    color: var(--verde);
+}
+
+.sobre-caixa h3 {
+    font-size: 1.8em;
+    margin-bottom: 40px;
+    color: var(--azul);
+}
+
+.sobre-caixa p {
+    font-size: 1.1em;
+}
+
+/* footer */
+
+footer {
+    background-color: var(--verde);
+    color: var(--branco);
+
+    padding: 60px 120px 30px;
+
+    border-radius: 30px 30px 0 0;
+}
+
+.rodape-principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 50px;
+}
+
+.rodape-logo {
+    width: 150px;
+}
+
+.rodape-informacoes {
+    display: flex;
+    gap: 60px;
+}
+
+.rodape-coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rodape-coluna p {
+    margin-bottom: 10px;
+
+    color: var(--azul-escuro);
+    font-size: 1.1em;
+    font-weight: 700;
+}
+
+.rodape-coluna a:hover {
+    text-decoration: underline;
+}
+
+.rodape-inferior {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    margin-top: 50px;
+
+    font-size: 0.8em;
+    text-align: center;
+}
+
+.rodape-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* RESPONSIVIDADE COM TAMANHOS -> MEDIA QUERY */
+
+@media (max-width: 1024px) {
+
+    html {
+        font-size: 12px;
+    }
+
+    .cabecalho {
+        padding: 10px 40px;
+    }
+
+    /* BANNER PRINCIPAL */
+
+    .texto-banner {
+        padding: 0 40px;
+    }
+
+    .botao {
+        width: 60%;
+    }
+
+    .carrossel-pista img {
+        width: 150px;
+        height: 200px;
+    }
+
+    /* SOBRE */
+
+    .sobre {
+        padding: 30px 40px 60px;
+    }
+
+    .sobre-caixa {
+        padding: 40px 50px;
+    }
+
+    /* FOOTER */
+
+    footer {
+        padding: 50px 40px 30px;
+    }
+
+    .rodape-informacoes {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .cabecalho {
+        padding: 10px 30px;
+    }
+
+    .logo-cabecalho {
+        height: 50px;
+    }
+
+    .busca {
+        width: 220px;
+    }
+
+    /* BANNER PRINCIPAL */
+
+    .texto-banner h1 {
+        font-size: 2.2em;
+    }
+
+    .texto-banner p {
+        width: 90%;
+    }
+
+    .carrossel-pista img {
+        width: 120px;
+        height: 160px;
+        margin-right: 15px;
+    }
+
+    /* SOBRE */
+
+    .sobre-caixa {
+        padding: 30px 30px 40px;
+    }
+
+    /* FOOTER */
+
+    footer {
+        padding: 40px 30px 30px;
+    }
+
+    .rodape-principal {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .rodape-informacoes {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .cabecalho {
+        padding: 10px 20px;
+    }
+
+    .busca {
+        width: 50%;
+    }
+
+    /* BANNER PRINCIPAL */
+
+    .banner-principal {
+        /* no celular a trilha de patinhas atrapalharia a leitura */
+        background-image: none;
+    }
+
+    .texto-banner {
+        padding: 0 20px;
+    }
+
+    .texto-banner p {
+        width: 100%;
+    }
+
+    .botao {
+        width: 80%;
+    }
+
+    /* SOBRE */
+
+    .sobre {
+        padding: 20px 20px 50px;
+    }
+
+    .sobre-caixa {
+        padding: 30px 20px;
+        border-radius: 20px;
+    }
+
+    .sobre-caixa h2 {
+        font-size: 2.2em;
+    }
+
+    /* FOOTER */
+
+    .rodape-informacoes {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}

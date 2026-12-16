@@ -1,8 +1,48 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "PetMatch - Adote seu novo melhor amigo";
+    const int totalFotos = 10;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="banner-principal" id="inicio">
+
+    <div class="texto-banner">
+        <h1>Seu novo melhor amigo está esperando por <span>você</span>!</h1>
+        <p>Encontre um companheiro para a vida toda. Explore animais que precisam de um lar e descubra uma
+            amizade que pode mudar duas vidas.</p>
+    </div>
+
+    <!-- CARROSSEL -->
+    <div class="carrossel">
+        <div class="carrossel-pista">
+
+            <!-- PRIMEIRO GRUPO DE FOTOS -->
+            @for (var i = 1; i <= totalFotos; i++)
+            {
+                var foto = Url.Content($"~/img/pet-{i}.png");
+                <img src="@foto" alt="Pet @i">
+            }
+
+            <!-- CÓPIA DO PRIMEIRO GRUPO (faz o loop parecer infinito) -->
+            @for (var i = 1; i <= totalFotos; i++)
+            {
+                var foto = Url.Content($"~/img/pet-{i}.png");
+                <img src="@foto" alt="">
+            }
+        </div>
+    </div>
+
+    <a asp-controller="Pets" asp-action="Index" class="botao">Encontre seu pet &rarr;</a>
+</section>
+
+<section class="sobre" id="sobre">
+    <div class="sobre-caixa">
+        <h2>Sobre o PetMatch</h2>
+        <h3>A gente acredita que todo focinho merece um lar.</h3>
+
+        <p>Somos o PetMatch, uma ONG criada com um propósito muito especial: aproximar animais que precisam de
+            uma família de pessoas que estão procurando um amigo para a vida toda.</p>
+        <p>Acreditamos que a adoção vai muito além de abrir as portas de casa. É oferecer cuidado, segurança,
+            carinho e a chance de um novo começo. Por isso, conectamos futuros tutores a ONGs e abrigos,
+            tornando o encontro entre pets e famílias mais fácil, responsável e cheio de amor.</p>
+    </div>
+</section>
