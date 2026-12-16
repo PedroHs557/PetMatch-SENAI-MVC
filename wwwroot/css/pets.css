@@ -419,3 +419,43 @@
         border-radius: 20px;
     }
 }
+
+/* LOGIN: faixa com "Olá, fulano" e botão Sair (aparece para quem está logado) */
+
+.barra-usuario {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+
+    padding: 6px 120px;
+
+    background-color: var(--cinza);
+
+    font-size: 0.95em;
+}
+
+.barra-usuario button {
+    border: none;
+    background: none;
+
+    color: var(--verde-escuro);
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    .barra-usuario {
+        padding: 6px 40px;
+    }
+}
+
+@media (max-width: 500px) {
+    .barra-usuario {
+        padding: 6px 20px;
+    }
+}

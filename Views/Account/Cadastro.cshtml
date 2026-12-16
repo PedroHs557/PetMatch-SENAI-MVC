@@ -1,0 +1,45 @@
+@using PetMatch.ViewModels
+@model CadastroViewModel
+
+@{
+    ViewData["Title"] = "PetMatch - Criar conta";
+    Layout = "_LayoutLogin";
+}
+
+<section class="lado-esquerdo">
+    <img class="logo-escrita" src="~/img/LogoEscrita.svg" alt="PetMatch escrita">
+    <img class="logo-mascote" src="~/img/LogoPetMatch.svg" alt="Logo PetMatch">
+</section>
+
+<section class="login">
+    <h1>Crie sua conta</h1>
+
+    <form class="formulario formulario-cadastro" asp-action="Cadastro" method="post" novalidate>
+
+        <div asp-validation-summary="All"></div>
+
+        <div class="linha">
+            <img src="~/img/icone-usuario.svg" alt="">
+            <input asp-for="Nome" placeholder="Digite seu nome" aria-label="Nome" autocomplete="name">
+        </div>
+
+        <div class="linha linha-campo">
+            <img src="~/img/icone-email.svg" alt="">
+            <input asp-for="Email" placeholder="Digite seu E-mail" aria-label="E-mail" autocomplete="email">
+        </div>
+
+        <div class="linha linha-campo">
+            <img src="~/img/icone-cadeado.svg" alt="">
+            <input asp-for="Senha" placeholder="Crie uma senha" aria-label="Senha" autocomplete="new-password">
+        </div>
+
+        <div class="linha linha-campo">
+            <img src="~/img/icone-cadeado.svg" alt="">
+            <input asp-for="ConfirmarSenha" placeholder="Confirme a senha" aria-label="Confirmar senha" autocomplete="new-password">
+        </div>
+
+        <button type="submit">CADASTRAR</button>
+    </form>
+
+    <p class="link-cadastro">Já tem uma conta? <a asp-action="Login">Entrar</a></p>
+</section>

@@ -1,0 +1,48 @@
+@using PetMatch.ViewModels
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "PetMatch - Login";
+    Layout = "_LayoutLogin";
+}
+
+<section class="lado-esquerdo">
+    <img class="logo-escrita" src="~/img/LogoEscrita.svg" alt="PetMatch escrita">
+    <img class="logo-mascote" src="~/img/LogoPetMatch.svg" alt="Logo PetMatch">
+</section>
+
+<section class="login">
+    <h1>Faça login para continuar</h1>
+
+    <form class="formulario" asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" novalidate>
+
+        @if (TempData["Mensagem"] is string mensagem)
+        {
+            <p class="aviso-ok">@mensagem</p>
+        }
+
+        <div asp-validation-summary="All"></div>
+
+        <div class="linha">
+            <img src="~/img/icone-email.svg" alt="">
+            <input asp-for="Email" placeholder="Digite seu E-mail" aria-label="E-mail" autocomplete="email">
+        </div>
+
+        <div class="linha linha-senha">
+            <img src="~/img/icone-cadeado.svg" alt="">
+            <input asp-for="Senha" placeholder="Digite sua senha" aria-label="Senha" autocomplete="current-password">
+        </div>
+
+        <div class="opcoes">
+            <label class="lembrar">
+                <input asp-for="Lembrar">
+                Lembrar de Mim
+            </label>
+            <a href="#">esqueceu sua senha ?</a>
+        </div>
+
+        <button type="submit">CONTINUAR</button>
+    </form>
+
+    <p class="link-cadastro">Ainda não tem conta? <a asp-action="Cadastro">Cadastre-se</a></p>
+</section>

@@ -11,9 +11,15 @@ public class AppDbContext : DbContext
 
     public DbSet<Pet> Pets => Set<Pet>();
 
+    // LOGIN: tabela de usuários (admin e usuário comum)
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // LOGIN: não deixa dois usuários com o mesmo e-mail
+        modelBuilder.Entity<Usuario>().HasIndex(u => u.Email).IsUnique();
 
         // Pets de exemplo, só para a lista não começar vazia. Pode apagar depois pelo próprio site.
         modelBuilder.Entity<Pet>().HasData(

@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "PetMatch - Área do usuário";
+}
+
+<section class="pagina">
+    <h1 class="pagina-titulo">Olá, @(User.Identity?.Name)!</h1>
+    <p class="pagina-subtitulo">
+        A área do usuário ainda está em construção. Em breve você vai poder ver os pets disponíveis para adoção por aqui.
+    </p>
+
+    <a asp-controller="Home" asp-action="Index" class="btn">Voltar para o início</a>
+</section>

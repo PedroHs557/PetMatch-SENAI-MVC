@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"]</title>
+    <link rel="shortcut icon" href="~/img/icone-petmatch.png" type="image/x-icon">
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <a asp-controller="Home" asp-action="Index">
+            <img src="~/img/LogoCabecalho.svg" alt="PetMatch logo + escrita">
+        </a>
+        <input class="busca" type="search" placeholder="Buscar..." aria-label="Buscar">
+    </header>
+
+    <main class="principal">
+        @RenderBody()
+    </main>
+
+</body>
+
+</html>

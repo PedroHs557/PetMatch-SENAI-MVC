@@ -28,6 +28,18 @@
         </form>
     </header>
 
+    @* LOGIN: faixa com o nome e o botão Sair, só aparece para quem está logado *@
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="barra-usuario">
+            <span>Olá, @User.Identity.Name (@(User.IsInRole("Admin") ? "administrador" : "usuário"))</span>
+
+            <form asp-controller="Account" asp-action="Sair" method="post">
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+    }
+
     <main>
         @RenderBody()
     </main>
