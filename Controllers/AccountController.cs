@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PetMatch.Data;
 using PetMatch.Models;
-using PetMatch.ViewModels;
 
 namespace PetMatch.Controllers;
 
@@ -18,9 +17,11 @@ public class AccountController : Controller
         _context = context;
     }
 
+    // GET: /Account/Login
     [HttpGet]
     public IActionResult Login(string? returnUrl)
     {
+        // se a pessoa já está logada, não precisa ver o login de novo
         if (User.Identity?.IsAuthenticated == true)
         {
             return RedirecionarPorPerfil(User.IsInRole("Admin") ? "Admin" : "Usuario");
@@ -30,6 +31,7 @@ public class AccountController : Controller
         return View(new LoginViewModel());
     }
 
+    // POST: /Account/Login
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl)
@@ -44,12 +46,16 @@ public class AccountController : Controller
         var email = model.Email.Trim().ToLower();
         var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
 
+        // BCrypt compara a senha digitada com o hash que está no banco.
+        // A mesma mensagem serve para e-mail errado e senha errada.
         if (usuario == null || !BCrypt.Net.BCrypt.Verify(model.Senha, usuario.SenhaHash))
         {
             ModelState.AddModelError(string.Empty, "E-mail ou senha incorretos.");
             return View(model);
         }
 
+        // "Claims" são os dados que ficam guardados no cookie de login.
+        // O Role é o que o [Authorize(Roles = "Admin")] vai usar depois.
         var claims = new List<Claim>
         {
             new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
@@ -60,6 +66,7 @@ public class AccountController : Controller
 
         var identidade = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
 
+        // "Lembrar de mim" marcado: o cookie fica por 7 dias, mesmo fechando o navegador
         var propriedades = new AuthenticationProperties { IsPersistent = model.Lembrar };
 
         if (model.Lembrar)
@@ -72,6 +79,7 @@ public class AccountController : Controller
             new ClaimsPrincipal(identidade),
             propriedades);
 
+        // se a pessoa foi mandada para o login por tentar abrir outra página, volta para ela
         if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
         {
             return LocalRedirect(returnUrl);
@@ -80,12 +88,14 @@ public class AccountController : Controller
         return RedirecionarPorPerfil(usuario.Perfil);
     }
 
+    // GET: /Account/Cadastro
     [HttpGet]
     public IActionResult Cadastro()
     {
         return View(new CadastroViewModel());
     }
 
+    // POST: /Account/Cadastro
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Cadastro(CadastroViewModel model)
@@ -107,8 +117,8 @@ public class AccountController : Controller
         {
             Nome = model.Nome.Trim(),
             Email = email,
-            SenhaHash = BCrypt.Net.BCrypt.HashPassword(model.Senha), 
-            Perfil = "Usuario", 
+            SenhaHash = BCrypt.Net.BCrypt.HashPassword(model.Senha), // vira o hash antes de ir para o banco
+            Perfil = "Usuario", // quem se cadastra pelo site nunca é admin
             DataCadastro = DateTime.Now
         };
 
@@ -119,6 +129,13 @@ public class AccountController : Controller
         return RedirectToAction(nameof(Login));
     }
 
+    // GET: /Account/AcessoNegado (usuário logado tentando abrir uma página de admin)
+    public IActionResult AcessoNegado()
+    {
+        return View();
+    }
+
+    // POST: /Account/Sair
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Sair()
@@ -127,6 +144,7 @@ public class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
+    // Admin vai para o gerenciamento de pets, usuário comum vai para a área dele
     private IActionResult RedirecionarPorPerfil(string perfil)
     {
         if (perfil == "Admin")

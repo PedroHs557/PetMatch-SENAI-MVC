@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PetMatch.Data;
@@ -5,6 +6,9 @@ using PetMatch.Models;
 
 namespace PetMatch.Controllers;
 
+// Só o administrador entra aqui. Quem não está logado vai para o login,
+// e usuário comum cai na página de "acesso negado".
+[Authorize(Roles = "Admin")]
 public class PetsController : Controller
 {
     private readonly AppDbContext _context;

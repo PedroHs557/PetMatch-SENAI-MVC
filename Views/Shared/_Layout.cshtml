@@ -22,7 +22,7 @@
             <img src="~/img/logo-horizontal.svg" alt="Logo do PetMatch." class="logo-cabecalho">
         </a>
 
-        <form class="busca" asp-controller="Pets" asp-action="Index" method="get">
+        <form class="busca" asp-controller="Home" asp-action="Encontrar" method="get">
             <img src="~/img/icone-lupa.svg" alt="Icone de lupa">
             <input type="search" name="busca" placeholder="Buscar..." aria-label="Buscar">
         </form>
@@ -54,7 +54,7 @@
                 <nav class="rodape-coluna">
                     <p>Navegue:</p>
                     <a asp-controller="Home" asp-action="Index">Início</a>
-                    <a asp-controller="Pets" asp-action="Index">Encontre um pet</a>
+                    <a asp-controller="Home" asp-action="Encontrar">Encontre um pet</a>
                     <a asp-controller="Home" asp-action="Index" asp-fragment="sobre">Sobre nós</a>
                     <a href="#como-adotar">Como adotar</a>
                 </nav>

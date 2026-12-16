@@ -257,3 +257,21 @@ button {
 .formulario-cadastro button {
   margin-top: 2.5rem;
 }
+
+/* botão "Não tem um Login? Cadastre-se agora" da tela de login */
+.botao-cadastro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32rem;
+  height: 3.75rem;
+  border: 0.125rem solid #47A96A;
+  border-radius: 0.75rem;
+  font-size: 1.4rem;
+  color: #3FAE6E;
+}
+
+.botao-cadastro:hover {
+  background-color: #47A96A;
+  color: var(--branco);
+}

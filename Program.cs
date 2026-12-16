@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Cookies; // LOGIN
 using Microsoft.EntityFrameworkCore;
 using PetMatch.Data;
 
@@ -9,10 +9,12 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// LOGIN: autenticação por cookie (o site "lembra" que a pessoa entrou)
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-        options.LoginPath = "/Account/Login";
+        options.LoginPath = "/Account/Login"; // para onde manda quem não está logado
+        options.AccessDeniedPath = "/Account/AcessoNegado"; // para onde manda quem está logado mas não pode entrar
         options.ExpireTimeSpan = TimeSpan.FromHours(2);
         options.SlidingExpiration = true;
     });
@@ -30,7 +32,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseAuthentication();
+app.UseAuthentication(); // LOGIN: tem que vir antes do UseAuthorization
 app.UseAuthorization();
 
 app.MapControllerRoute(
