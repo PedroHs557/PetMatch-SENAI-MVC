@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PetMatchMVC")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f71eefe716ee0735f9c0539c39a4ef76a0b5f243")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2baf101793d1f94019d0b8d7607fcefeb46046f3")]
 [assembly: System.Reflection.AssemblyProductAttribute("PetMatchMVC")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PetMatchMVC")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

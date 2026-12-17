@@ -1,0 +1,47 @@
+@using System.Security.Claims
+@model Pet
+
+@{
+    var foto = string.IsNullOrWhiteSpace(Model.FotoUrl) ? Url.Content("~/img/icone-petmatch.png") : Model.FotoUrl;
+    var meuId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
+    var ehMeuPedido = Model.Status == StatusAdocao.EmProcessoDeAdocao && Model.AdotanteId == meuId;
+}
+
+<article class="card-pet">
+    <img src="@foto" alt="Foto de @Model.Nome">
+
+    <div class="card-pet-corpo">
+        <span class="status status-@(Model.Status.ToString().ToLower())">@Model.Status.GetNomeExibicao()</span>
+
+        <h2>@Model.Nome</h2>
+        <p class="card-pet-info">@(Model.Raca ?? "Sem raça definida")</p>
+
+        <div class="etiquetas">
+            <span class="etiqueta">@(Model.Especie?.GetNomeExibicao())</span>
+            <span class="etiqueta">@(Model.Sexo?.GetNomeExibicao())</span>
+            <span class="etiqueta">@(Model.Porte?.GetNomeExibicao())</span>
+            <span class="etiqueta">@Model.IdadeFormatada</span>
+        </div>
+
+        <p class="card-pet-info">@Model.NomeOng</p>
+
+        <div class="card-pet-acoes">
+            <a asp-action="Detalhes" asp-route-id="@Model.Id" class="btn btn-secundario btn-pequeno">Detalhes</a>
+
+            @if (Model.Status == StatusAdocao.Disponivel)
+            {
+                <form asp-action="Solicitar" asp-route-id="@Model.Id" method="post"
+                      onsubmit="return confirm('Quer mesmo iniciar a adoção deste pet?');">
+                    <button type="submit" class="btn btn-pequeno">Quero adotar</button>
+                </form>
+            }
+            else if (ehMeuPedido)
+            {
+                <form asp-action="Cancelar" asp-route-id="@Model.Id" method="post"
+                      onsubmit="return confirm('Cancelar o seu pedido de adoção deste pet?');">
+                    <button type="submit" class="btn btn-perigo btn-pequeno">Cancelar pedido</button>
+                </form>
+            }
+        </div>
+    </div>
+</article>

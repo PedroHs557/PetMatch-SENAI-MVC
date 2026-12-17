@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PetMatch.Data;
 using PetMatch.Models;
+using PetMatch.ViewModels;
 
 namespace PetMatch.Controllers;
 
@@ -24,7 +25,7 @@ public class AccountController : Controller
         // se a pessoa já está logada, não precisa ver o login de novo
         if (User.Identity?.IsAuthenticated == true)
         {
-            return RedirecionarPorPerfil(User.IsInRole("Admin") ? "Admin" : "Usuario");
+            return RedirectToAction("Index", "Home");
         }
 
         ViewData["ReturnUrl"] = returnUrl;
@@ -85,7 +86,8 @@ public class AccountController : Controller
             return LocalRedirect(returnUrl);
         }
 
-        return RedirecionarPorPerfil(usuario.Perfil);
+        // login normal (botão Entrar da Home): volta para a Home
+        return RedirectToAction("Index", "Home");
     }
 
     // GET: /Account/Cadastro

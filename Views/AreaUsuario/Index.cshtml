@@ -1,12 +1,77 @@
+@model List<Pet>
+
 @{
-    ViewData["Title"] = "PetMatch - Área do usuário";
+    ViewData["Title"] = "PetMatch - Pets para adoção";
+    var busca = ViewData["Busca"] as string;
+    var especieSelecionada = ViewData["Especie"] as EspecieAnimal?;
+    var temFiltro = !string.IsNullOrWhiteSpace(busca) || especieSelecionada.HasValue;
+    var meusPedidos = ViewData["MeusPedidos"] as List<Pet> ?? new List<Pet>();
 }
 
 <section class="pagina">
-    <h1 class="pagina-titulo">Olá, @(User.Identity?.Name)!</h1>
+
+    <h1 class="pagina-titulo">Pets para adoção</h1>
     <p class="pagina-subtitulo">
-        A área do usuário ainda está em construção. Em breve você vai poder ver os pets disponíveis para adoção por aqui.
+        @(Model.Count == 1 ? "1 pet disponível" : $"{Model.Count} pets disponíveis")
     </p>
 
-    <a asp-controller="Home" asp-action="Index" class="btn">Voltar para o início</a>
+    @if (TempData["Mensagem"] is string mensagem)
+    {
+        <div class="alerta-sucesso" role="status">@mensagem</div>
+    }
+
+    @if (TempData["Erro"] is string erro)
+    {
+        <div class="alerta-erro" role="alert">@erro</div>
+    }
+
+    @if (meusPedidos.Count > 0)
+    {
+        <h2 class="secao-titulo">Meus pedidos de adoção</h2>
+
+        <div class="grade-pets secao-pedidos">
+            @foreach (var pet in meusPedidos)
+            {
+                <partial name="_CardPet" model="pet" />
+            }
+        </div>
+
+        <h2 class="secao-titulo">Pets disponíveis</h2>
+    }
+
+    <form asp-action="Index" method="get" class="filtros">
+        <input type="search" name="busca" value="@busca" placeholder="Buscar por nome, raça ou ONG..." aria-label="Buscar pets">
+
+        <select name="especie" aria-label="Filtrar por espécie">
+            <option value="">Todas as espécies</option>
+            @foreach (var item in Html.GetEnumSelectList<EspecieAnimal>())
+            {
+                <option value="@item.Value" selected="@(item.Value == especieSelecionada?.ToString("D"))">@item.Text</option>
+            }
+        </select>
+
+        <button type="submit" class="btn btn-pequeno">Filtrar</button>
+
+        @if (temFiltro)
+        {
+            <a asp-action="Index" class="btn btn-secundario btn-pequeno">Limpar</a>
+        }
+    </form>
+
+    @if (Model.Count == 0)
+    {
+        <div class="sem-resultados">
+            <p>Nenhum pet disponível encontrado por aqui.</p>
+        </div>
+    }
+    else
+    {
+        <div class="grade-pets">
+            @foreach (var pet in Model)
+            {
+                <partial name="_CardPet" model="pet" />
+            }
+        </div>
+    }
+
 </section>

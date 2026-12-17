@@ -21,7 +21,7 @@ public class PetsController : Controller
     // GET: /Pets?busca=mel&especie=1  (consultar / listar, com busca e filtro)
     public async Task<IActionResult> Index(string? busca, EspecieAnimal? especie)
     {
-        var consulta = _context.Pets.AsNoTracking();
+        IQueryable<Pet> consulta = _context.Pets.AsNoTracking().Include(p => p.Adotante);
 
         if (!string.IsNullOrWhiteSpace(busca))
         {

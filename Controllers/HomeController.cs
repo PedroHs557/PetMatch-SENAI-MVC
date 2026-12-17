@@ -15,7 +15,9 @@ public class HomeController : Controller
     {
         if (User.Identity?.IsAuthenticated != true)
         {
-            return RedirectToAction("Login", "Account");
+            // depois do login volta para cá, e aí cada perfil vai para a sua tela de pets
+            return RedirectToAction("Login", "Account",
+                new { returnUrl = Url.Action("Encontrar", "Home", new { busca }) });
         }
 
         if (User.IsInRole("Admin"))

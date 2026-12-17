@@ -62,6 +62,15 @@ public class Pet
     [DataType(DataType.Date)]
     public DateTime DataCadastro { get; set; } = DateTime.Now;
 
+    // ADOÇÃO: quem pediu para adotar e quando.
+    // Esses campos são preenchidos sozinhos quando o usuário clica em "Quero adotar".
+    public int? AdotanteId { get; set; }
+
+    public Usuario? Adotante { get; set; }
+
+    [Display(Name = "Pedido feito em")]
+    public DateTime? DataSolicitacao { get; set; }
+
     // Só para exibição, não vai para o banco
     [NotMapped]
     public string IdadeFormatada

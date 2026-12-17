@@ -1,0 +1,80 @@
+@using System.Security.Claims
+@model Pet
+
+@{
+    ViewData["Title"] = $"PetMatch - {Model.Nome}";
+    var foto = string.IsNullOrWhiteSpace(Model.FotoUrl) ? Url.Content("~/img/icone-petmatch.png") : Model.FotoUrl;
+    var meuId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
+    var ehMeuPedido = Model.Status == StatusAdocao.EmProcessoDeAdocao && Model.AdotanteId == meuId;
+}
+
+<section class="pagina">
+    <div class="detalhes">
+        <img class="detalhes-foto" src="@foto" alt="Foto de @Model.Nome">
+
+        <div class="detalhes-info">
+            <span class="status status-@(Model.Status.ToString().ToLower())">@Model.Status.GetNomeExibicao()</span>
+
+            <h1 class="pagina-titulo">@Model.Nome</h1>
+            <p class="pagina-subtitulo">@(Model.Raca ?? "Sem raça definida")</p>
+
+            <p>@Model.Descricao</p>
+
+            <dl class="lista-dados">
+                <dt>@Html.DisplayNameFor(m => m.Especie)</dt>
+                <dd>@(Model.Especie?.GetNomeExibicao())</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.Sexo)</dt>
+                <dd>@(Model.Sexo?.GetNomeExibicao())</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.Porte)</dt>
+                <dd>@(Model.Porte?.GetNomeExibicao())</dd>
+
+                <dt>Idade</dt>
+                <dd>@Model.IdadeFormatada</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.Castrado)</dt>
+                <dd>@(Model.Castrado ? "Sim" : "Não")</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.Vacinado)</dt>
+                <dd>@(Model.Vacinado ? "Sim" : "Não")</dd>
+
+                <dt>@Html.DisplayNameFor(m => m.NomeOng)</dt>
+                <dd>@Model.NomeOng</dd>
+            </dl>
+
+            @if (Model.Status == StatusAdocao.Disponivel)
+            {
+                <div class="formulario-botoes">
+                    <form asp-action="Solicitar" asp-route-id="@Model.Id" method="post"
+                          onsubmit="return confirm('Quer mesmo iniciar a adoção deste pet?');">
+                        <button type="submit" class="btn">Quero adotar</button>
+                    </form>
+
+                    <a asp-action="Index" class="btn btn-secundario">Voltar para a lista</a>
+                </div>
+            }
+            else if (ehMeuPedido)
+            {
+                <p><strong>Você pediu para adotar este pet.</strong> A ONG vai entrar em contato com você.</p>
+
+                <div class="formulario-botoes">
+                    <form asp-action="Cancelar" asp-route-id="@Model.Id" method="post"
+                          onsubmit="return confirm('Cancelar o seu pedido de adoção deste pet?');">
+                        <button type="submit" class="btn btn-perigo">Cancelar pedido</button>
+                    </form>
+
+                    <a asp-action="Index" class="btn btn-secundario">Voltar para a lista</a>
+                </div>
+            }
+            else
+            {
+                <p><strong>Este pet não está disponível para adoção no momento.</strong></p>
+
+                <div class="formulario-botoes">
+                    <a asp-action="Index" class="btn btn-secundario">Voltar para a lista</a>
+                </div>
+            }
+        </div>
+    </div>
+</section>

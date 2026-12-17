@@ -75,6 +75,11 @@
 
                         <p class="card-pet-info">@pet.NomeOng</p>
 
+                        @if (pet.Adotante != null)
+                        {
+                            <p class="card-pet-info"><strong>Pedido de @pet.Adotante.Nome</strong> (@pet.Adotante.Email)@(pet.DataSolicitacao.HasValue ? " em " + pet.DataSolicitacao.Value.ToString("dd/MM/yyyy HH:mm") : "")</p>
+                        }
+
                         <div class="card-pet-acoes">
                             <a asp-action="Details" asp-route-id="@pet.Id" class="btn btn-pequeno">Detalhes</a>
                             <a asp-action="Edit" asp-route-id="@pet.Id" class="btn btn-secundario btn-pequeno">Editar</a>

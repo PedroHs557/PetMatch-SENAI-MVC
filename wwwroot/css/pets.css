@@ -459,3 +459,29 @@
         padding: 6px 20px;
     }
 }
+
+/* ADOÇÃO: área do usuário (avisos, títulos das seções) */
+
+.alerta-erro {
+    margin-bottom: 25px;
+    padding: 12px 20px;
+
+    border: 1px solid var(--vermelho);
+    border-radius: 15px;
+
+    background-color: #FBE9E9;
+    color: var(--vermelho-escuro);
+
+    font-weight: 500;
+}
+
+.secao-titulo {
+    margin: 10px 0 20px;
+
+    font-size: 1.6em;
+    color: var(--azul);
+}
+
+.secao-pedidos {
+    margin-bottom: 40px;
+}
