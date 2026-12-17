@@ -9,13 +9,10 @@ public class HomeController : Controller
         return View();
     }
 
-    // Usado pela busca do header, pelo botão "Encontre seu pet" e pelo link do rodapé.
-    // Quem não está logado vai para o login; quem está logado vai para a tela do seu perfil.
     public IActionResult Encontrar(string? busca)
     {
         if (User.Identity?.IsAuthenticated != true)
         {
-            // depois do login volta para cá, e aí cada perfil vai para a sua tela de pets
             return RedirectToAction("Login", "Account",
                 new { returnUrl = Url.Action("Encontrar", "Home", new { busca }) });
         }

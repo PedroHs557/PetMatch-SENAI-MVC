@@ -6,8 +6,6 @@ using PetMatch.Models;
 
 namespace PetMatch.Controllers;
 
-// Só o administrador entra aqui. Quem não está logado vai para o login,
-// e usuário comum cai na página de "acesso negado".
 [Authorize(Roles = "Admin")]
 public class PetsController : Controller
 {
@@ -18,7 +16,6 @@ public class PetsController : Controller
         _context = context;
     }
 
-    // GET: /Pets?busca=mel&especie=1  (consultar / listar, com busca e filtro)
     public async Task<IActionResult> Index(string? busca, EspecieAnimal? especie)
     {
         IQueryable<Pet> consulta = _context.Pets.AsNoTracking().Include(p => p.Adotante);
@@ -45,7 +42,6 @@ public class PetsController : Controller
         return View(pets);
     }
 
-    // GET: /Pets/Details/5  (consultar um pet)
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -63,13 +59,11 @@ public class PetsController : Controller
         return View(pet);
     }
 
-    // GET: /Pets/Create  (cadastrar)
     public IActionResult Create()
     {
         return View(new Pet());
     }
 
-    // POST: /Pets/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
@@ -89,7 +83,6 @@ public class PetsController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // GET: /Pets/Edit/5  (editar)
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -107,8 +100,6 @@ public class PetsController : Controller
         return View(pet);
     }
 
-    // POST: /Pets/Edit/5
-    // Carrega o pet do banco e atualiza só os campos permitidos (evita overposting e preserva DataCadastro)
     [HttpPost, ActionName("Edit")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> EditPost(int? id)
@@ -148,7 +139,6 @@ public class PetsController : Controller
         return View(pet);
     }
 
-    // GET: /Pets/Delete/5  (tela de confirmação)
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -166,7 +156,6 @@ public class PetsController : Controller
         return View(pet);
     }
 
-    // POST: /Pets/Delete/5  (excluir)
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

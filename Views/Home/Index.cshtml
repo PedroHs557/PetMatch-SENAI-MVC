@@ -11,18 +11,15 @@
             amizade que pode mudar duas vidas.</p>
     </div>
 
-    <!-- CARROSSEL -->
     <div class="carrossel">
         <div class="carrossel-pista">
 
-            <!-- PRIMEIRO GRUPO DE FOTOS -->
             @for (var i = 1; i <= totalFotos; i++)
             {
                 var foto = Url.Content($"~/img/pet-{i}.png");
                 <img src="@foto" alt="Pet @i">
             }
 
-            <!-- CÓPIA DO PRIMEIRO GRUPO (faz o loop parecer infinito) -->
             @for (var i = 1; i <= totalFotos; i++)
             {
                 var foto = Url.Content($"~/img/pet-{i}.png");

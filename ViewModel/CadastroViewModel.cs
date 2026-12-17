@@ -2,8 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PetMatch.ViewModels;
 
-// Só os campos da tela de cadastro (não vai para o banco).
-// O perfil NÃO está aqui de propósito: quem se cadastra pelo site é sempre "Usuario".
 public class CadastroViewModel
 {
     [Required(ErrorMessage = "Informe seu nome.")]

@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace PetMatch.ViewModels;
 
-// Só os campos da tela de login (não vai para o banco)
 public class LoginViewModel
 {
     [Required(ErrorMessage = "Informe seu e-mail.")]
